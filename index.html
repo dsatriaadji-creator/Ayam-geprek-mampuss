@@ -1,0 +1,728 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayam Geprek Mampus</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #111;
+  color: white;
+}
+
+header {
+  background: #b91c1c;
+  padding: 22px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 30px;
+  font-weight: 900;
+}
+
+header p {
+  margin-top: 7px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px;
+  background: #202020;
+}
+
+button, select, input {
+  padding: 11px;
+  border: none;
+  border-radius: 7px;
+}
+
+button {
+  cursor: pointer;
+  background: #dc2626;
+  color: white;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #991b1b;
+}
+
+nav button {
+  background: #333;
+}
+
+nav button.active {
+  background: #dc2626;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+h2 {
+  margin-bottom: 18px;
+  color: #ff4545;
+}
+
+h3 {
+  margin-bottom: 10px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.card, .panel {
+  background: #222;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #393939;
+}
+
+.card p {
+  color: #ccc;
+  margin: 10px 0;
+}
+
+.card .price {
+  color: #ff5555;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.card select {
+  width: 100%;
+  margin: 10px 0;
+  background: #333;
+  color: white;
+}
+
+.card button {
+  width: 100%;
+}
+
+.emoji {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+input, select {
+  background: #333;
+  color: white;
+  margin: 5px 0;
+}
+
+input {
+  width: 100%;
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+  max-width: 500px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #444;
+}
+
+.total {
+  font-size: 22px;
+  color: #ff5555;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  background: #292929;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.stat h3 {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.stat p {
+  font-size: 23px;
+  color: #ff5555;
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+td, th {
+  padding: 12px;
+  border-bottom: 1px solid #444;
+  text-align: left;
+}
+
+th {
+  color: #ff5555;
+}
+
+footer {
+  text-align: center;
+  background: #202020;
+  padding: 20px;
+  margin-top: 40px;
+  color: #aaa;
+}
+
+@media(max-width:600px) {
+  header h1 {
+    font-size: 23px;
+  }
+  .container {
+    padding: 12px;
+  }
+  table {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🔥 AYAM GEPREK MAMPUS 🔥</h1>
+  <p>Pedasnya Bikin Nagih!</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('pelanggan',this)">
+    Pelanggan
+  </button>
+  <button onclick="showSection('kasir',this)">
+    Kasir
+  </button>
+  <button onclick="showSection('admin',this)">
+    Owner / Admin
+  </button>
+</nav>
+
+<main class="container">
+
+<!-- PELANGGAN -->
+<section id="pelanggan" class="section active">
+
+<h2>🍗 Menu Makanan & Minuman</h2>
+
+<div class="panel" style="margin-bottom:20px">
+  <h3>Informasi Pesanan</h3>
+  <label>Nomor Meja</label>
+  <select id="meja">
+    <option value="1">Meja 1</option>
+    <option value="2">Meja 2</option>
+    <option value="3">Meja 3</option>
+    <option value="4">Meja 4</option>
+    <option value="5">Meja 5</option>
+    <option value="6">Meja 6</option>
+    <option value="7">Meja 7</option>
+    <option value="8">Meja 8</option>
+  </select>
+</div>
+
+<div class="menu-grid" id="menuPelanggan"></div>
+
+<div class="panel" style="margin-top:25px">
+  <h2>🛒 Keranjang Pesanan</h2>
+  <div id="keranjang"></div>
+
+  <p class="total">
+    Total: <span id="total">Rp0</span>
+  </p>
+
+  <label>Metode Pembayaran</label>
+  <select id="metode">
+    <option value="Tunai">Tunai</option>
+    <option value="Nontunai">Nontunai / QRIS</option>
+  </select>
+
+  <button onclick="checkout()" style="width:100%;margin-top:15px">
+    BUAT PESANAN
+  </button>
+</div>
+</section>
+
+<!-- KASIR -->
+<section id="kasir" class="section">
+<h2>💳 Dashboard Kasir</h2>
+
+<div class="stats">
+  <div class="stat">
+    <h3>Total Transaksi</h3>
+    <p id="jumlahTransaksi">0</p>
+  </div>
+  <div class="stat">
+    <h3>Pesanan Menunggu</h3>
+    <p id="menunggu">0</p>
+  </div>
+</div>
+
+<div class="panel">
+  <h3>Daftar Pesanan</h3>
+  <div id="daftarKasir"></div>
+</div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="section">
+<h2>👑 Dashboard Owner / Admin</h2>
+
+<div class="stats">
+  <div class="stat">
+    <h3>Total Pendapatan</h3>
+    <p id="pendapatan">Rp0</p>
+  </div>
+  <div class="stat">
+    <h3>Total Pengeluaran</h3>
+    <p id="pengeluaran">Rp0</p>
+  </div>
+  <div class="stat">
+    <h3>Keuntungan Bersih</h3>
+    <p id="keuntungan">Rp0</p>
+  </div>
+</div>
+
+<div class="panel">
+  <h3>➕ Tambahkan Menu Baru</h3>
+  <div class="form">
+    <input id="namaMenu" placeholder="Nama menu">
+    <select id="kategori">
+      <option value="Makanan">Makanan</option>
+      <option value="Minuman">Minuman</option>
+    </select>
+    <input id="hargaMenu" type="number" placeholder="Harga menu (10000-55000)">
+    <input id="emojiMenu" placeholder="Emoji menu, contoh 🍗">
+    <button onclick="tambahMenu()">SIMPAN MENU</button>
+  </div>
+</div>
+
+<div class="panel" style="margin-top:20px">
+  <h3>📦 Kelola Menu</h3>
+  <div id="kelolaMenu"></div>
+</div>
+
+<div class="panel" style="margin-top:20px">
+  <h3>💸 Catat Pengeluaran</h3>
+  <div class="form">
+    <input id="namaPengeluaran" placeholder="Contoh: Beli ayam">
+    <input id="nominalPengeluaran" type="number" placeholder="Nominal Rp">
+    <button onclick="tambahPengeluaran()">SIMPAN PENGELUARAN</button>
+  </div>
+</div>
+
+<div class="panel" style="margin-top:20px">
+  <h3>📊 Riwayat Pengeluaran</h3>
+  <div id="riwayatPengeluaran"></div>
+</div>
+
+<div class="panel" style="margin-top:20px">
+  <h3>📋 Laporan Transaksi</h3>
+  <div id="laporan"></div>
+</div>
+
+</section>
+</main>
+
+<footer>
+  <p>© 2026 Ayam Geprek Mampus</p>
+  <p>Website Pemesanan & Manajemen Restoran</p>
+</footer>
+
+<script>
+
+// DATA MENU
+let menus = JSON.parse(localStorage.getItem("menus")) || [
+  {id:1,nama:"Ayam Suwir Pedas",harga:10000,kategori:"Makanan",emoji:"🍗"},
+  {id:2,nama:"Geprek Biasa",harga:20000,kategori:"Makanan",emoji:"🍗"},
+  {id:3,nama:"Geprek Mampus",harga:25000,kategori:"Makanan",emoji:"🔥"},
+  {id:4,nama:"Ayam Kampung Geprek",harga:28000,kategori:"Makanan",emoji:"🍗"},
+  {id:5,nama:"Geprek Jumbo",harga:32000,kategori:"Makanan",emoji:"🍗"},
+  {id:6,nama:"Geprek Spesial",harga:40000,kategori:"Makanan",emoji:"🍗"},
+  {id:7,nama:"Geprek Premium",harga:55000,kategori:"Makanan",emoji:"🍗"},
+  {id:8,nama:"Es Teh",harga:5000,kategori:"Minuman",emoji:"🥤"},
+  {id:9,nama:"Es Jeruk",harga:7000,kategori:"Minuman",emoji:"🍊"}
+];
+
+let cart = [];
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+// SIMPAN DATA
+function save() {
+  localStorage.setItem("menus",JSON.stringify(menus));
+  localStorage.setItem("orders",JSON.stringify(orders));
+  localStorage.setItem("expenses",JSON.stringify(expenses));
+}
+
+// FORMAT RUPIAH
+function rupiah(n) {
+  return "Rp" + Number(n).toLocaleString("id-ID");
+}
+
+// PINDAH HALAMAN
+function showSection(id,btn) {
+  document.querySelectorAll(".section").forEach(s=>{
+    s.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b=>{
+    b.classList.remove("active");
+  });
+
+  btn.classList.add("active");
+  refresh();
+}
+
+// TAMPILKAN MENU
+function renderMenu() {
+  const box = document.getElementById("menuPelanggan");
+  box.innerHTML = "";
+
+  menus.forEach((m)=>{
+    let card = document.createElement("div");
+    card.className = "card";
+
+    let emoji = document.createElement("div");
+    emoji.className = "emoji";
+    emoji.textContent = m.emoji || "🍽️";
+
+    let title = document.createElement("h3");
+    title.textContent = m.nama;
+
+    let category = document.createElement("p");
+    category.textContent = m.kategori;
+
+    let price = document.createElement("p");
+    price.className = "price";
+    price.textContent = rupiah(m.harga);
+
+    let level = document.createElement("select");
+    level.innerHTML = '<option value="0">Tanpa level pedas</option>';
+
+    if(m.kategori === "Makanan") {
+      for(let i=1;i<=10;i++) {
+        let opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = "Level Pedas " + i;
+        level.appendChild(opt);
+      }
+    }
+
+    let btn = document.createElement("button");
+    btn.textContent = "Tambah ke Keranjang";
+    btn.onclick = ()=>addCart(m.id,level.value);
+
+    card.append(emoji,title,category,price,level,btn);
+    box.appendChild(card);
+  });
+}
+
+// TAMBAH KERANJANG
+function addCart(id,level) {
+  let m = menus.find(x=>x.id===id);
+  let nama = m.nama;
+
+  if(m.kategori==="Makanan") {
+    nama += " (Level " + (level==="0"?"Normal":level) + ")";
+  }
+
+  cart.push({
+    id:m.id,
+    nama:nama,
+    harga:m.harga
+  });
+
+  renderCart();
+}
+
+// KERANJANG
+function renderCart() {
+  let box = document.getElementById("keranjang");
+  box.innerHTML = "";
+
+  let totalHarga = 0;
+
+  cart.forEach((item,i)=>{
+    totalHarga += item.harga;
+
+    let row = document.createElement("div");
+    row.className = "cart-item";
+
+    let name = document.createElement("span");
+    name.textContent = item.nama + " - " + rupiah(item.harga);
+
+    let del = document.createElement("button");
+    del.textContent = "Hapus";
+    del.onclick = ()=>{
+      cart.splice(i,1);
+      renderCart();
+    };
+
+    row.append(name,del);
+    box.appendChild(row);
+  });
+
+  document.getElementById("total").textContent=rupiah(totalHarga);
+}
+
+// CHECKOUT
+function checkout() {
+  if(cart.length===0) {
+    alert("Keranjang masih kosong!");
+    return;
+  }
+
+  let order = {
+    id:Date.now(),
+    meja:document.getElementById("meja").value,
+    metode:document.getElementById("metode").value,
+    items:[...cart],
+    total:cart.reduce((a,b)=>a+b.harga,0),
+    status:"Menunggu"
+  };
+
+  orders.push(order);
+  save();
+
+  cart=[];
+  renderCart();
+  alert("Pesanan berhasil dibuat!");
+  refresh();
+}
+
+// TAMBAH MENU
+function tambahMenu() {
+  let nama=document.getElementById("namaMenu").value.trim();
+  let kategori=document.getElementById("kategori").value;
+  let harga=Number(document.getElementById("hargaMenu").value);
+  let emoji=document.getElementById("emojiMenu").value.trim() || "🍽️";
+
+  if(!nama || harga<10000 || harga>55000) {
+    alert("Isi nama dan harga antara Rp10.000 sampai Rp55.000!");
+    return;
+  }
+
+  menus.push({
+    id:Date.now(),
+    nama,
+    kategori,
+    harga,
+    emoji
+  });
+
+  save();
+
+  document.getElementById("namaMenu").value="";
+  document.getElementById("hargaMenu").value="";
+  document.getElementById("emojiMenu").value="";
+
+  refresh();
+  alert("Menu berhasil ditambahkan!");
+}
+
+// HAPUS MENU
+function hapusMenu(id) {
+  if(confirm("Hapus menu ini?")) {
+    menus=menus.filter(m=>m.id!==id);
+    save();
+    refresh();
+  }
+}
+
+// TAMBAH PENGELUARAN
+function tambahPengeluaran() {
+  let nama=document.getElementById("namaPengeluaran").value.trim();
+  let harga=Number(document.getElementById("nominalPengeluaran").value);
+
+  if(!nama || harga<=0) {
+    alert("Masukkan nama dan nominal pengeluaran!");
+    return;
+  }
+
+  expenses.push({
+    nama,
+    harga,
+    tanggal:new Date().toLocaleString("id-ID")
+  });
+
+  save();
+
+  document.getElementById("namaPengeluaran").value="";
+  document.getElementById("nominalPengeluaran").value="";
+
+  refresh();
+  alert("Pengeluaran berhasil dicatat!");
+}
+
+// SELESAIKAN PESANAN KASIR
+function selesaiOrder(id) {
+  let o=orders.find(x=>x.id===id);
+
+  if(o && o.status==="Menunggu") {
+    o.status="Selesai";
+    save();
+    refresh();
+  }
+}
+
+// DASHBOARD KASIR
+function renderKasir() {
+  document.getElementById("jumlahTransaksi").textContent=orders.length;
+
+  document.getElementById("menunggu").textContent=
+    orders.filter(o=>o.status==="Menunggu").length;
+
+  let box=document.getElementById("daftarKasir");
+  box.innerHTML="";
+
+  if(orders.length===0) {
+    box.textContent="Belum ada pesanan.";
+    return;
+  }
+
+  orders.slice().reverse().forEach(o=>{
+    let div=document.createElement("div");
+    div.className="cart-item";
+
+    let info=document.createElement("div");
+    let title=document.createElement("b");
+    title.textContent="Meja "+o.meja;
+
+    let details=document.createElement("p");
+    details.textContent=o.items.map(i=>i.nama).join(", ");
+
+    let payment=document.createElement("p");
+    payment.textContent="Pembayaran: "+o.metode+" | "+rupiah(o.total);
+
+    let status=document.createElement("p");
+    status.textContent="Status: "+o.status;
+
+    info.append(title,details,payment,status);
+
+    let btn=document.createElement("button");
+    btn.textContent=o.status==="Selesai"?"Selesai":"Proses";
+    btn.disabled=o.status==="Selesai";
+    btn.onclick=()=>selesaiOrder(o.id);
+
+    div.append(info,btn);
+    box.appendChild(div);
+  });
+}
+
+// DASHBOARD ADMIN
+function renderAdmin() {
+  let pendapatan=orders
+    .filter(o=>o.status==="Selesai")
+    .reduce((a,b)=>a+b.total,0);
+
+  let pengeluaran=expenses.reduce((a,b)=>a+b.harga,0);
+
+  document.getElementById("pendapatan").textContent=rupiah(pendapatan);
+  document.getElementById("pengeluaran").textContent=rupiah(pengeluaran);
+  document.getElementById("keuntungan").textContent=rupiah(pendapatan-pengeluaran);
+
+  let menuBox=document.getElementById("kelolaMenu");
+  menuBox.innerHTML="";
+
+  menus.forEach(m=>{
+    let row=document.createElement("div");
+    row.className="cart-item";
+
+    let info=document.createElement("span");
+    info.textContent=m.emoji+" "+m.nama+" - "+rupiah(m.harga);
+
+    let btn=document.createElement("button");
+    btn.textContent="Hapus";
+    btn.onclick=()=>hapusMenu(m.id);
+
+    row.append(info,btn);
+    menuBox.appendChild(row);
+  });
+
+  let expenseBox=document.getElementById("riwayatPengeluaran");
+  expenseBox.innerHTML="";
+
+  expenses.forEach(e=>{
+    let p=document.createElement("p");
+    p.style.padding="8px 0";
+    p.textContent=e.nama+" - "+rupiah(e.harga)+" ("+e.tanggal+")";
+    expenseBox.appendChild(p);
+  });
+
+  let report=document.getElementById("laporan");
+  report.innerHTML="";
+
+  if(orders.length===0) {
+    report.textContent="Belum ada transaksi.";
+    return;
+  }
+
+  orders.slice().reverse().forEach(o=>{
+    let p=document.createElement("p");
+    p.style.padding="8px 0";
+    p.textContent="Meja "+o.meja+" | "+rupiah(o.total)+
+      " | "+o.metode+" | "+o.status;
+    report.appendChild(p);
+  });
+}
+
+// REFRESH SEMUA
+function refresh() {
+  renderMenu();
+  renderCart();
+  renderKasir();
+  renderAdmin();
+}
+
+refresh();
+
+</script>
+</body>
+</html>
